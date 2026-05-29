@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Debug — Design Tokens · Instituto CQA</title>
+  <link rel="stylesheet" href="./style.css">
+  <style>
+    /* Debug-only styles — not part of the design system */
+    .debug-page {
+      padding: var(--space-xl) var(--space-m);
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .debug-section {
+      margin-bottom: var(--space-4xl);
+    }
+    .debug-section-title {
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--color-ambar);
+      margin-bottom: var(--space-l);
+      padding-bottom: var(--space-xs);
+      border-bottom: 1px solid rgba(237, 234, 227, 0.08);
+    }
+
+    /* Color swatches */
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: var(--space-s);
+    }
+    .swatch {
+      border-radius: var(--radius-s);
+      overflow: hidden;
+      border: 1px solid rgba(237, 234, 227, 0.08);
+    }
+    .swatch-color {
+      height: 80px;
+      display: flex;
+      align-items: flex-end;
+      padding: var(--space-2xs);
+    }
+    .swatch-contrast-sample {
+      font-family: var(--font-mono);
+      font-size: 0.625rem;
+      opacity: 0.8;
+    }
+    .swatch-info {
+      padding: var(--space-xs) var(--space-s);
+      background: var(--color-carvao-plus1);
+    }
+    .swatch-name {
+      font-family: var(--font-sans);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--color-pergaminho);
+      margin-bottom: 2px;
+    }
+    .swatch-hex {
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      color: var(--color-pergaminho-minus2);
+      letter-spacing: 0.04em;
+    }
+    .swatch-var {
+      font-family: var(--font-mono);
+      font-size: 0.5625rem;
+      color: var(--color-pergaminho-minus2);
+      opacity: 0.7;
+      margin-top: 2px;
+    }
+
+    /* Typography samples */
+    .type-sample {
+      margin-bottom: var(--space-xl);
+      padding-bottom: var(--space-xl);
+      border-bottom: 1px solid rgba(237, 234, 227, 0.04);
+    }
+    .type-meta {
+      font-family: var(--font-mono);
+      font-size: 0.625rem;
+      color: var(--color-pergaminho-minus2);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Spacing demo */
+    .space-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-s);
+      margin-bottom: var(--space-xs);
+    }
+    .space-label {
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      color: var(--color-pergaminho-minus2);
+      min-width: 120px;
+      text-align: right;
+    }
+    .space-bar {
+      height: 24px;
+      background: rgba(184, 130, 60, 0.15);
+      border: 1px solid rgba(184, 130, 60, 0.25);
+      border-radius: 3px;
+    }
+    .space-value {
+      font-family: var(--font-mono);
+      font-size: 0.625rem;
+      color: var(--color-pergaminho-minus2);
+      min-width: 60px;
+    }
+
+    /* Shadow & border demos */
+    .surface-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: var(--space-m);
+    }
+    .surface-demo {
+      height: 140px;
+      border-radius: var(--radius);
+      display: flex;
+      align-items: flex-end;
+      padding: var(--space-s);
+    }
+    .surface-label {
+      font-family: var(--font-mono);
+      font-size: 0.5625rem;
+      color: var(--color-pergaminho-minus2);
+      letter-spacing: 0.04em;
+    }
+
+    /* Easing demo */
+    .easing-demo {
+      display: flex;
+      gap: var(--space-m);
+      align-items: center;
+    }
+    .easing-box {
+      width: 60px;
+      height: 60px;
+      background: var(--color-ambar);
+      border-radius: var(--radius-s);
+      transition: transform var(--trans);
+    }
+    .easing-box:hover {
+      transform: translateY(-12px) scale(1.05);
+    }
+    .easing-label {
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      color: var(--color-pergaminho-minus2);
+    }
+
+    /* Button demos */
+    .btn-demo-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-m);
+      align-items: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="debug-page">
+
+    <h1 style="font-family: var(--font-serif); font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -0.02em; margin-bottom: var(--space-2xs); color: var(--color-pergaminho);">
+      Design Tokens
+    </h1>
+    <p style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--color-pergaminho-minus2); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: var(--space-3xl);">
+      Instituto CQA · Paleta Observatorio · Fase 1
+    </p>
+
+    <!-- ═══════════════════════════════════════
+         1. PALETA
+    ═══════════════════════════════════════ -->
+    <div class="debug-section">
+      <h2 class="debug-section-title">1. Paleta Observatorio</h2>
+
+      <h3 style="font-family: var(--font-mono); font-size: 0.625rem; color: var(--color-pergaminho-minus1); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: var(--space-s);">Cores Primarias</h3>
+      <div class="swatch-grid" style="margin-bottom: var(--space-l);">
+        <div class="swatch">
+          <div class="swatch-color" style="background: #0B0B0E;">
+            <span class="swatch-contrast-sample" style="color: #EDEAE3;">Aa</span>
+          </div>
+          <div class="swatch-info">
+            <div class="swatch-name">Carvao Profundo</div>
+            <div class="swatch-hex">#0B0B0E</div>
+            <div class="swatch-var">--color-carvao</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background: #EDEAE3;">
+            <span class="swatch-contrast-sample" style="color: #0B0B0E;">Aa</span>
+          </div>
+          <div class="swatch-info">
+            <div class="swatch-name">Pergaminho</div>
+            <div class="swatch-hex">#EDEAE3</div>
+            <div class="swatch-var">--color-pergaminho</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background: #B8823C;">
+            <span class="swatch-contrast-sample" style="color: #0B0B0E;">Aa</span>
+          </div>
+          <div class="swatch-info">
+            <div class="swatch-name">Ambar Manuscrito</div>
+            <div class="swatch-hex">#B8823C</div>
+            <div class="swatch-var">--color-ambar</div>
+          </div>
+        </div>
+      </div>
+
+      <h3 style="font-family: var(--font-mono); font-size: 0.625rem; color: var(--color-pergaminho-minus1); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: var(--space-s);">Tons Auxiliares</h3>
+      <div class="swatch-grid">
+        <div class="swatch">
+          <div class="swatch-color" style="background: #14141A;">
+            <span class="swatch-contrast-sample" style="color: #EDEAE3;">Aa</span>
+          </div>
+          <div class="swatch-info">
+            <div class="swatch-name">Carvao +1</div>
+            <div class="swatch-hex">#14141A</div>
+            <div class="swatch-var">--color-carvao-plus1</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background: #08080B;">
+            <span class="swatch-contrast-sample" style="color: #EDEAE3;">Aa</span>
+          </div>
+          <div class="swatch-info">
+            <div class="swatch-name">Carvao -1</div>
+            <div class="swatch-hex">#08080B</div>
+            <div class="swatch-var">--color-carvao-minus1</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background: #A8A39A;">
+            <span class="swatch-contrast-sample" style="color: #0B0B0E;">Aa</span>
+          </div>
+          <div class="swatch-info">
+            <div class="swatch-name">Pergaminho -1</div>
+            <div class="swatch-hex">#A8A39A</div>
+            <div class="swatch-var">--color-pergaminho-minus1</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background: #6B665D;">
+            <span class="swatch-contrast-sample" style="color: #EDEAE3;">Aa</span>
+          </div>
+          <div class="swatch-info">
+            <div class="swatch-name">Pergaminho -2</div>
+            <div class="swatch-hex">#6B665D</div>
+            <div class="swatch-var">--color-pergaminho-minus2</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background: #8C6630;">
+            <span class="swatch-contrast-sample" style="color: #EDEAE3;">Aa</span>
+          </div>
+          <div class="swatch-info">
+            <div class="swatch-name">Ambar -1</div>
+            <div class="swatch-hex">#8C6630</div>
+            <div class="swatch-var">--color-ambar-minus1</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background: #3D8B5E;">
+            <span class="swatch-contrast-sample" style="color: #EDEAE3;">Aa</span>
+          </div>
+          <div class="swatch-info">
+            <div class="swatch-name">Sucesso (sistemico)</div>
+            <div class="swatch-hex">#3D8B5E</div>
+            <div class="swatch-var">--green</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════
+         2. TIPOGRAFIA
+    ═══════════════════════════════════════ -->
+    <div class="debug-section">
+      <h2 class="debug-section-title">2. Tipografia</h2>
+
+      <div class="type-sample">
+        <div class="type-meta">Serif Editorial · Instrument Serif · Headlines</div>
+        <p style="font-family: var(--font-serif); font-size: clamp(3.2rem, 6.5vw, 6rem); line-height: 1.05; letter-spacing: -0.02em; color: var(--color-pergaminho);">
+          Voce nao falhou na manifestacao.
+        </p>
+      </div>
+
+      <div class="type-sample">
+        <div class="type-meta">Serif Editorial · Instrument Serif · H1 Secao · clamp(1.75rem, 4vw, 2.75rem)</div>
+        <h2 style="font-family: var(--font-serif); font-size: clamp(1.75rem, 4vw, 2.75rem); line-height: 1.15; letter-spacing: -0.02em; color: var(--color-pergaminho); font-weight: 400;">
+          Como seu cerebro acessa novas frequencias
+        </h2>
+      </div>
+
+      <div class="type-sample">
+        <div class="type-meta">Serif Editorial · Instrument Serif Italic · Enfase/Citacao</div>
+        <p style="font-family: var(--font-serif); font-size: 1.25rem; line-height: 1.5; letter-spacing: -0.01em; color: var(--color-pergaminho); font-style: italic;">
+          Afirmacao pede que voce acredite primeiro. Codigo ativa antes de voce acreditar.
+        </p>
+      </div>
+
+      <div class="type-sample">
+        <div class="type-meta">Mono Tecnica · JetBrains Mono · Numeros, Metadados, IDs · uppercase 0.625rem</div>
+        <p style="font-family: var(--font-mono); font-size: 0.625rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-pergaminho-minus1);">
+          CIA-RDP96-00788R001700210016-5 · Desclassificado em 2003
+        </p>
+        <p style="font-family: var(--font-mono); font-size: 1.5rem; letter-spacing: 0.1em; color: var(--color-pergaminho); margin-top: var(--space-xs); font-weight: 700;">
+          396 · 528 · 741
+        </p>
+        <p style="font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.06em; color: var(--color-ambar); margin-top: var(--space-xs); text-transform: uppercase;">
+          635 codigos · 4 dimensoes · 7 dias de garantia
+        </p>
+      </div>
+
+      <div class="type-sample">
+        <div class="type-meta">Sans Neo-Grotesque · Inter (Display) · Corpo · 1rem · line-height 1.7</div>
+        <p style="font-family: var(--font-sans); font-size: 1rem; line-height: 1.7; color: var(--color-pergaminho-minus1); max-width: 65ch;">
+          Os 635 Codigos Quanticos de Ativacao foram estruturados para induzir estados mentais especificos — sem precisar acreditar primeiro, sem repeticao forcada, sem meditacao de horas. Cada codigo usa uma frequencia sonora especifica ja estudada por pesquisadores do campo bioenergetico.
+        </p>
+      </div>
+
+      <div class="type-sample">
+        <div class="type-meta">Sans · Inter · Subhead · 1.125rem · weight 400 · Pergaminho -1</div>
+        <p style="font-family: var(--font-sans); font-size: 1.125rem; font-weight: 400; line-height: 1.6; color: var(--color-pergaminho-minus1);">
+          Antes de qualquer decisao — sinta o que e ativar uma frequencia.
+        </p>
+      </div>
+
+      <div class="type-sample" style="border-bottom: none; padding-bottom: 0;">
+        <div class="type-meta">Mono · Label Pequeno · 0.6875rem · uppercase · tracking +0.06em</div>
+        <p style="font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-pergaminho-minus2);">
+          Protocolo CQA · Codigos Quanticos e Ativacoes
+        </p>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════
+         3. ESCALA DE ESPACAMENTO
+    ═══════════════════════════════════════ -->
+    <div class="debug-section">
+      <h2 class="debug-section-title">3. Escala de Espacamento</h2>
+
+      <div class="space-row">
+        <span class="space-label">--space-3xs</span>
+        <div class="space-bar" style="width: 0.25rem;"></div>
+        <span class="space-value">0.25rem / 4px</span>
+      </div>
+      <div class="space-row">
+        <span class="space-label">--space-2xs</span>
+        <div class="space-bar" style="width: 0.5rem;"></div>
+        <span class="space-value">0.5rem / 8px</span>
+      </div>
+      <div class="space-row">
+        <span class="space-label">--space-xs</span>
+        <div class="space-bar" style="width: 0.75rem;"></div>
+        <span class="space-value">0.75rem / 12px</span>
+      </div>
+      <div class="space-row">
+        <span class="space-label">--space-s</span>
+        <div class="space-bar" style="width: 1rem;"></div>
+        <span class="space-value">1rem / 16px</span>
+      </div>
+      <div class="space-row">
+        <span class="space-label">--space-m</span>
+        <div class="space-bar" style="width: 1.5rem;"></div>
+        <span class="space-value">1.5rem / 24px</span>
+      </div>
+      <div class="space-row">
+        <span class="space-label">--space-l</span>
+        <div class="space-bar" style="width: 2rem;"></div>
+        <span class="space-value">2rem / 32px</span>
+      </div>
+      <div class="space-row">
+        <span class="space-label">--space-xl</span>
+        <div class="space-bar" style="width: 3rem;"></div>
+        <span class="space-value">3rem / 48px</span>
+      </div>
+      <div class="space-row">
+        <span class="space-label">--space-2xl</span>
+        <div class="space-bar" style="width: 4.5rem;"></div>
+        <span class="space-value">4.5rem / 72px</span>
+      </div>
+      <div class="space-row">
+        <span class="space-label">--space-3xl</span>
+        <div class="space-bar" style="width: 6rem;"></div>
+        <span class="space-value">6rem / 96px</span>
+      </div>
+      <div class="space-row">
+        <span class="space-label">--space-4xl</span>
+        <div class="space-bar" style="width: 8rem;"></div>
+        <span class="space-value">8rem / 128px</span>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════
+         4. SHADOWS & SURFACES
+    ═══════════════════════════════════════ -->
+    <div class="debug-section">
+      <h2 class="debug-section-title">4. Shadows, Borders e Surfaces</h2>
+
+      <div class="surface-grid">
+        <div>
+          <div class="surface-demo" style="background: var(--card-bg); border: 1px solid var(--card-border); border-radius: var(--radius);">
+            <span class="surface-label">Card Base</span>
+          </div>
+          <p style="font-family: var(--font-mono); font-size: 0.625rem; color: var(--color-pergaminho-minus2); margin-top: var(--space-2xs);">
+            bg: pergaminho 3% · border: pergaminho 10%
+          </p>
+        </div>
+
+        <div>
+          <div class="surface-demo" style="background: var(--card-bg); border: 1px solid var(--border-h); border-radius: var(--radius); box-shadow: var(--shadow-card);">
+            <span class="surface-label">Card com Shadow</span>
+          </div>
+          <p style="font-family: var(--font-mono); font-size: 0.625rem; color: var(--color-pergaminho-minus2); margin-top: var(--space-2xs);">
+            --shadow-card · amber tinted
+          </p>
+        </div>
+
+        <div>
+          <div class="surface-demo" style="background: var(--card-bg); border: 1px solid var(--border-h); border-radius: var(--radius); box-shadow: var(--shadow-card-hover);">
+            <span class="surface-label">Card Hover Shadow</span>
+          </div>
+          <p style="font-family: var(--font-mono); font-size: 0.625rem; color: var(--color-pergaminho-minus2); margin-top: var(--space-2xs);">
+            --shadow-card-hover · intensificado
+          </p>
+        </div>
+
+        <div>
+          <div class="surface-demo" style="background: var(--color-carvao-plus1); border-radius: var(--radius);">
+            <span class="surface-label">Surface Carvao +1</span>
+          </div>
+          <p style="font-family: var(--font-mono); font-size: 0.625rem; color: var(--color-pergaminho-minus2); margin-top: var(--space-2xs);">
+            Hierarquia sutil entre secoes
+          </p>
+        </div>
+
+        <div>
+          <div class="surface-demo" style="background: rgba(184, 130, 60, 0.04); border-left: 2px solid var(--color-ambar); border-radius: 0 var(--radius-s) var(--radius-s) 0;">
+            <span class="surface-label">Callout / Destaque</span>
+          </div>
+          <p style="font-family: var(--font-mono); font-size: 0.625rem; color: var(--color-pergaminho-minus2); margin-top: var(--space-2xs);">
+            Ambar 4% bg + 2px border-left ambar
+          </p>
+        </div>
+
+        <div>
+          <div class="surface-demo" style="background: var(--color-carvao); border: 1px solid rgba(237, 234, 227, 0.06); border-radius: var(--radius);">
+            <span class="surface-label">Border Sutil</span>
+          </div>
+          <p style="font-family: var(--font-mono); font-size: 0.625rem; color: var(--color-pergaminho-minus2); margin-top: var(--space-2xs);">
+            pergaminho 6% — divisor entre secoes
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════
+         5. BOTOES
+    ═══════════════════════════════════════ -->
+    <div class="debug-section">
+      <h2 class="debug-section-title">5. Botoes</h2>
+
+      <div class="btn-demo-row">
+        <a href="#" class="btn-primary" onclick="return false">Quero Ativar Meus Codigos</a>
+        <a href="#" class="btn-max" onclick="return false">Ativar Meus Codigos Agora</a>
+      </div>
+
+      <p style="font-family: var(--font-mono); font-size: 0.625rem; color: var(--color-pergaminho-minus2); margin-top: var(--space-s);">
+        Sem pulse animation. Hover: translateY(-2px) + shadow intensificado. Active: scale(0.98).
+      </p>
+
+      <div style="margin-top: var(--space-l);">
+        <button class="btn-pricing" style="max-width: 320px; background: var(--color-ambar); color: var(--color-carvao);">Quero o Acesso Completo</button>
+        <div style="height: var(--space-s);"></div>
+        <button class="btn-pricing" style="max-width: 320px; background: transparent; border: 1px solid var(--border-h); color: var(--color-ambar);">Comecar Agora</button>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════
+         6. EASING
+    ═══════════════════════════════════════ -->
+    <div class="debug-section">
+      <h2 class="debug-section-title">6. Easing e Transicao</h2>
+
+      <div class="easing-demo">
+        <div class="easing-box"></div>
+        <div class="easing-label">
+          cubic-bezier(0.32, 0.72, 0, 1) · 400ms<br>
+          <span style="opacity: 0.6;">Hover para ver a transicao</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════
+         7. HIERARQUIA COMPLETA
+    ═══════════════════════════════════════ -->
+    <div class="debug-section">
+      <h2 class="debug-section-title">7. Hierarquia Tipografica Completa</h2>
+
+      <div style="display: flex; flex-direction: column; gap: var(--space-l);">
+        <div>
+          <span style="font-family: var(--font-mono); font-size: 0.5625rem; color: var(--color-pergaminho-minus2); text-transform: uppercase; letter-spacing: 0.1em;">Hero Display · serif · clamp(3.2rem, 6.5vw, 6rem)</span>
+          <p style="font-family: var(--font-serif); font-size: clamp(3.2rem, 6.5vw, 6rem); line-height: 1.05; letter-spacing: -0.02em; color: var(--color-pergaminho);">Frequencia</p>
+        </div>
+        <div>
+          <span style="font-family: var(--font-mono); font-size: 0.5625rem; color: var(--color-pergaminho-minus2); text-transform: uppercase; letter-spacing: 0.1em;">H1 Secao · serif · clamp(1.75rem, 4vw, 2.75rem)</span>
+          <p style="font-family: var(--font-serif); font-size: clamp(1.75rem, 4vw, 2.75rem); line-height: 1.15; letter-spacing: -0.02em; color: var(--color-pergaminho);">Experimente agora, de graca.</p>
+        </div>
+        <div>
+          <span style="font-family: var(--font-mono); font-size: 0.5625rem; color: var(--color-pergaminho-minus2); text-transform: uppercase; letter-spacing: 0.1em;">Subhead · sans · 1.125rem · weight 400</span>
+          <p style="font-family: var(--font-sans); font-size: 1.125rem; font-weight: 400; line-height: 1.6; color: var(--color-pergaminho-minus1);">Protocolo CQA — Codigos Quanticos e Ativacoes</p>
+        </div>
+        <div>
+          <span style="font-family: var(--font-mono); font-size: 0.5625rem; color: var(--color-pergaminho-minus2); text-transform: uppercase; letter-spacing: 0.1em;">Corpo · sans · 1rem · weight 400</span>
+          <p style="font-family: var(--font-sans); font-size: 1rem; line-height: 1.7; color: var(--color-pergaminho-minus1); max-width: 65ch;">A combinacao numerica + audio + micro-acao fisica direciona sua atencao para regioes especificas do cerebro — criando o estado emocional antes da crenca consciente.</p>
+        </div>
+        <div>
+          <span style="font-family: var(--font-mono); font-size: 0.5625rem; color: var(--color-pergaminho-minus2); text-transform: uppercase; letter-spacing: 0.1em;">Mono Metadata · 0.8125rem · uppercase</span>
+          <p style="font-family: var(--font-mono); font-size: 0.8125rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-pergaminho-minus2);">396 Hz · Liberacao · Prosperidade</p>
+        </div>
+        <div>
+          <span style="font-family: var(--font-mono); font-size: 0.5625rem; color: var(--color-pergaminho-minus2); text-transform: uppercase; letter-spacing: 0.1em;">Mono Micro · 0.6875rem · labels e tags</span>
+          <p style="font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-ambar);">Documento Desclassificado — CIA</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>
